@@ -1,0 +1,9 @@
+/orig/
+/out/
+/work/
+/apk/
+/tools/bin/
+*.7z.*
+__pycache__/
+memory.md
+/release/
