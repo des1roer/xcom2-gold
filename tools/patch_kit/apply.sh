@@ -1,6 +1,6 @@
 #!/system/bin/sh
 PKG=com.feralinteractive.xcom2_android
-D=/sdcard/Android/obb/$PKG
+D=${OBB_DIR:-/sdcard/Android/obb/$PKG}
 F0=$D/main.76793.$PKG.obb
 F1=$D/patch.76793.$PKG.obb
 BS=65536
@@ -15,8 +15,9 @@ fi
 
 target() { if [ "$1" = 0 ]; then echo "$F0"; else echo "$F1"; fi; }
 digest() { dd if="$1" bs=$BS skip="$2" count="$3" 2>/dev/null | sha1sum | cut -c1-40; }
+older() { [ -f known.txt ] && grep -q "^$1 $2\$" known.txt; }
 
-am force-stop $PKG
+if [ -z "$OBB_DIR" ]; then am force-stop $PKG; fi
 
 todo=""
 while read -r file start count orig mod blob; do
@@ -25,7 +26,7 @@ while read -r file start count orig mod blob; do
     if [ "$mode" = install ]; then want=$mod; from=$orig; else want=$orig; from=$mod; fi
     if [ "$cur" = "$want" ]; then
         echo "$blob: already done"
-    elif [ "$cur" = "$from" ]; then
+    elif [ "$cur" = "$from" ] || older "$blob" "$cur"; then
         todo="$todo $blob"
     else
         echo "$blob: unexpected data, this is a different game version. Nothing changed."

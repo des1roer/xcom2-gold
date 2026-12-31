@@ -39,6 +39,7 @@ def main():
     with open(os.path.join(payload, "regions.txt"), "w", newline="\n") as f:
         f.write("\n".join(rows) + "\n")
     shutil.copy(os.path.join(KIT, "apply.sh"), payload)
+    shutil.copy(os.path.join(KIT, "known.txt"), payload)
     for n in ("install.sh", "install.bat", "README.txt"):
         shutil.copy(os.path.join(KIT, n), stage)
     os.makedirs(os.path.join(ROOT, "release"), exist_ok=True)

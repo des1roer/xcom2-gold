@@ -53,6 +53,18 @@ class Asm:
     def inst(self, full):
         return self.op(0x01) + self.obj(full)
 
+    def out(self, full):
+        return self.op(0x48) + self.obj(full)
+
+    def vfunc(self, name, *args):
+        return cat(self.op(0x1B), self.name(name), *args, self.op(0x16))
+
+    def structmember(self, prop, struct, e, modify=False):
+        return cat(self.op(0x35), self.obj(prop), self.obj(struct), C(bytes([0, 1 if modify else 0])), e)
+
+    def skip(self, e):
+        return cat(self.op(0x18), C(struct.pack("<H", e.m + 1)), e)
+
     def boolvar(self, e):
         return self.op(0x2D) + e
 
