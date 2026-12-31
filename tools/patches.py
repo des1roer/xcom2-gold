@@ -94,8 +94,6 @@ def gamedata_ini(text):
 
 
 def apply(p, files, extract_orig):
-    tactical_cheats(p)
-    hit_chance_display(p)
     item_picker(p)
     if os.environ.get("XCOM2_TEST_SKIP_FIRST_MISSION") == "1":
         skip_first_mission(p)

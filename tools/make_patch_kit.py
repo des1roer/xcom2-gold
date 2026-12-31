@@ -32,7 +32,7 @@ def main():
         with open(ORIG[m["file"]], "rb") as f:
             f.seek(m["start"])
             orig = f.read(m["len"])
-        assert len(mod) == len(orig) == m["len"] and mod != orig
+        assert len(mod) == len(orig) == m["len"]
         open(os.path.join(payload, "mod", m["blob"]), "wb").write(mod)
         open(os.path.join(payload, "orig", m["blob"]), "wb").write(orig)
         rows.append("%d %d %d %s %s %s" % (m["file"], m["start"] // BS, m["len"] // BS, sha1(orig), sha1(mod), m["blob"]))
